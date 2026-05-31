@@ -1,0 +1,265 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+/* ============================================
+   HOONG Design System
+   三色法则：Ink墨色 + Paper纸色 + 一抹Live
+   ============================================ */
+
+@theme inline {
+  /* === Ink 墨色阶 === */
+  --color-ink: #1A1A1A;
+  --color-ink-2: #3D3D3D;
+  --color-ink-3: #7A7A7A;
+  --color-ink-4: #A8A8A8;
+  
+  /* === Paper 纸色阶 === */
+  --color-paper: #FFFFFF;
+  --color-paper-2: #F5F5F5;
+  
+  /* === Live 活跃信号 === */
+  --color-live: #28C840;
+  
+  /* === 语义化映射 === */
+  --color-background: var(--color-paper);
+  --color-foreground: var(--color-ink);
+  --color-card: #FFFFFF;
+  --color-card-foreground: var(--color-ink);
+  --color-primary: var(--color-ink);
+  --color-primary-foreground: #FFFFFF;
+  --color-secondary: var(--color-paper-2);
+  --color-secondary-foreground: var(--color-ink-2);
+  --color-muted: var(--color-paper-2);
+  --color-muted-foreground: var(--color-ink-3);
+  --color-accent: var(--color-paper-2);
+  --color-accent-foreground: var(--color-ink-2);
+  --color-destructive: #DC2626;
+  --color-border: rgba(0, 0, 0, 0.08);
+  --color-input: rgba(0, 0, 0, 0.08);
+  --color-ring: var(--color-ink);
+  
+  /* === 圆角系统 === */
+  --radius: 0px;
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --radius-xl: 0px;
+  --radius-2xl: 0px;
+  --radius-pill: 999px;
+  --radius-avatar: 50%;
+  
+  /* === 字体系统 === */
+  --font-serif: Georgia, "Source Serif", "Songti SC", "Noto Serif SC", serif;
+  --font-sans: ui-sans-serif, system-ui, "PingFang SC", "Noto Sans SC", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "SF Mono", ui-monospace, "JetBrains Mono", "Fira Code", monospace;
+}
+
+/* === 基础样式 === */
+* {
+  border-color: var(--color-border);
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* === 深色模式 === */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-ink: #FAFAF7;
+    --color-ink-2: #E0E0DC;
+    --color-ink-3: #A0A09C;
+    --color-ink-4: #70706C;
+    --color-paper: #131311;
+    --color-paper-2: #1C1C1A;
+    --color-border: rgba(255, 255, 255, 0.10);
+    --color-input: rgba(255, 255, 255, 0.10);
+  }
+}
+
+/* === 字体类 === */
+.font-serif {
+  font-family: var(--font-serif);
+}
+
+.font-sans {
+  font-family: var(--font-sans);
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+/* === 动画 === */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes confetti-fall {
+  0% { transform: translateY(-100vh) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+}
+
+@keyframes heartbreak {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+  100% { transform: scale(0) rotate(45deg); opacity: 0; }
+}
+
+@keyframes score-up {
+  0% { opacity: 1; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(-30px); }
+}
+
+@keyframes score-down {
+  0% { opacity: 1; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(30px); }
+}
+
+@keyframes particleFade {
+  0% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(0.5) translateY(-20px); }
+}
+
+@keyframes glow {
+  0%, 100% { box-shadow: 0 0 5px rgba(40, 200, 64, 0.3); }
+  50% { box-shadow: 0 0 20px rgba(40, 200, 64, 0.6); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.5s ease-out forwards;
+}
+
+.animate-slide-up {
+  animation: slideUp 0.6s ease-out forwards;
+}
+
+.animate-pulse-slow {
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.animate-shake {
+  animation: shake 0.5s ease-in-out;
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+.animate-confetti {
+  animation: confetti-fall 3s ease-out forwards;
+}
+
+.animate-heartbreak {
+  animation: heartbreak 0.6s ease-out forwards;
+}
+
+.animate-score-up {
+  animation: score-up 1s ease-out forwards;
+}
+
+.animate-score-down {
+  animation: score-down 1s ease-out forwards;
+}
+
+.animate-glow {
+  animation: glow 2s ease-in-out infinite;
+}
+
+/* 心碎动画 */
+@keyframes heart-left {
+  0% { transform: translateX(0) rotate(0deg); }
+  100% { transform: translateX(-30px) rotate(-30deg); opacity: 0; }
+}
+
+@keyframes heart-right {
+  0% { transform: translateX(0) rotate(0deg); }
+  100% { transform: translateX(30px) rotate(30deg); opacity: 0; }
+}
+
+@keyframes crack {
+  0% { opacity: 0; }
+  50% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+@keyframes fragments {
+  0% { transform: scale(0); opacity: 1; }
+  100% { transform: scale(2); opacity: 0; }
+}
+
+.animate-heart-left {
+  animation: heart-left 0.8s ease-out 0.3s forwards;
+  transform-origin: center;
+}
+
+.animate-heart-right {
+  animation: heart-right 0.8s ease-out 0.3s forwards;
+  transform-origin: center;
+}
+
+.animate-crack {
+  animation: crack 0.5s ease-out forwards;
+}
+
+.animate-fragments {
+  animation: fragments 0.6s ease-out forwards;
+}
+
+/* === 滚动条 === */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-ink-4);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-ink-3);
+}
+
+/* === 选中样式 === */
+::selection {
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
