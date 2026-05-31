@@ -56,7 +56,7 @@ export default function Navbar() {
             <div className="w-7 h-7 rounded-full bg-ink flex items-center justify-center">
               <span className="text-paper text-xs font-serif">h</span>
             </div>
-            <span className="font-serif text-ink text-base">哄哄</span>
+            <span className="font-serif text-purple-600 text-base">哄哄</span>
             <span className="text-ink-4 text-xs font-sans hidden sm:block">HOONG</span>
           </Link>
 
